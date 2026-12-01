@@ -72,7 +72,23 @@ function DescriptionContent({ value, label = '', boldLabel = true }: { value: st
   const blocks = parseDescriptionBlocks(value)
   const labelBlocks = label ? parseDescriptionBlocks(label) : []
   const labelHasList = labelBlocks.some((block) => block.type === 'list')
+  const labelText = labelBlocks.map((block) => block.type === 'list' ? block.items.join(' ') : block.text).join(' ').trim()
   const labelBeforeList = Boolean(label && blocks[0]?.type === 'list')
+
+  if (labelHasList && labelText) {
+    return <ul className="resume-detail-list">
+      <li>
+        {boldLabel ? <strong>{labelText}:</strong> : `${labelText}:`}
+        {blocks.map((block, index) => block.type === 'list'
+          ? <ul className="resume-detail-list" key={`nested-list-${index}`}>
+            {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
+          </ul>
+          : index === 0
+            ? block.text
+            : <p className="resume-detail" key={`paragraph-${index}`}>{block.text}</p>)}
+      </li>
+    </ul>
+  }
 
   return <>
     {labelHasList
