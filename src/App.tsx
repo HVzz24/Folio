@@ -27,6 +27,73 @@ const FIELD_LABELS: Record<string, string> = {
   company: 'Company', position: 'Position', name: 'Project name', category: 'Category',
 }
 
+type DescriptionBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'list'; items: string[] }
+
+function parseDescriptionBlocks(content: string): DescriptionBlock[] {
+  const blocks: DescriptionBlock[] = []
+  let paragraphLines: string[] = []
+  let listItems: string[] = []
+
+  const flushParagraph = () => {
+    if (paragraphLines.length) blocks.push({ type: 'paragraph', text: paragraphLines.join(' ') })
+    paragraphLines = []
+  }
+  const flushList = () => {
+    if (listItems.length) blocks.push({ type: 'list', items: listItems })
+    listItems = []
+  }
+
+  for (const line of content.split(/\r\n?|\n/)) {
+    if (!line.trim()) {
+      flushParagraph()
+      flushList()
+      continue
+    }
+
+    const bullet = line.match(/^\s*[-*+•‣◦▪▫●○](?:\s+(.*))?\s*$/)
+    if (bullet) {
+      flushParagraph()
+      listItems.push((bullet[1] ?? '').trim())
+      continue
+    }
+
+    flushList()
+    paragraphLines.push(line.trim())
+  }
+
+  flushParagraph()
+  flushList()
+  return blocks
+}
+
+function DescriptionContent({ value, label = '' }: { value: string; label?: string }) {
+  const blocks = parseDescriptionBlocks(value)
+  const labelBlocks = label ? parseDescriptionBlocks(label) : []
+  const labelHasList = labelBlocks.some((block) => block.type === 'list')
+  const labelBeforeList = Boolean(label && blocks[0]?.type === 'list')
+
+  return <>
+    {labelHasList
+      ? labelBlocks.map((block, index) => block.type === 'list'
+        ? <ul className="resume-detail-list" key={`label-list-${index}`}>
+          {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
+        </ul>
+        : <p className="resume-detail" key={`label-paragraph-${index}`}>
+          {index === 0 ? <strong>{block.text}</strong> : block.text}
+        </p>)
+      : labelBeforeList && <p className="resume-detail"><strong>{label}:</strong></p>}
+    {blocks.map((block, index) => block.type === 'list'
+      ? <ul className="resume-detail-list" key={`list-${index}`}>
+        {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
+      </ul>
+      : <p className="resume-detail" key={`paragraph-${index}`}>
+        {index === 0 && label && !labelHasList && !labelBeforeList && <><strong>{label}:</strong> </>}{block.text}
+      </p>)}
+  </>
+}
+
 const RESUME_COLORS = [
   { name: 'Forest', value: '#365a42' },
   { name: 'Navy', value: '#2f4d75' },
@@ -212,6 +279,7 @@ function EntryEditor({ section, item, index, expanded, onToggle }: {
                   label={FIELD_LABELS[key] ?? key}
                   value={value}
                   multiline
+                  placeholder="Use - or * at the start of a line for bullet points"
                   onChange={(next) => updateItem(section.id, item.id, { fields: { ...item.fields, [key]: next } })}
                 />
               ))}
@@ -225,7 +293,8 @@ function EntryEditor({ section, item, index, expanded, onToggle }: {
               <Field
                 label="Detail title (optional)"
                 value={detail.label}
-                placeholder="e.g. Technologies, Tools, or Role"
+                multiline
+                placeholder="Enter a title or use - / * for bullet points"
                 onChange={(value) => updateItem(section.id, item.id, {
                   details: item.details.map((entry) => entry.id === detail.id ? { ...entry, label: value } : entry),
                 })}
@@ -234,6 +303,7 @@ function EntryEditor({ section, item, index, expanded, onToggle }: {
                 label="Detail content"
                 value={detail.content}
                 multiline
+                placeholder="Use - or * at the start of a line for bullet points"
                 onChange={(value) => updateItem(section.id, item.id, {
                   details: item.details.map((entry) => entry.id === detail.id ? { ...entry, content: value } : entry),
                 })}
@@ -636,9 +706,9 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
                       {details.filter(([key]) => key !== 'description').length > 0 && (
                         <p className="resume-detail">{details.filter(([key]) => key !== 'description').map(([, value]) => value).join(' · ')}</p>
                       )}
-                      {item.fields.description && <p className="resume-detail">{item.fields.description}</p>}
+                      {item.fields.description && <DescriptionContent value={item.fields.description} />}
                       {item.details.filter((detail) => detail.content).map((detail) => (
-                        <p className="resume-detail" key={detail.id}>{detail.label.trim() && <><strong>{detail.label.trim()}:</strong> </>}{detail.content}</p>
+                        <DescriptionContent key={detail.id} value={detail.content} label={detail.label.trim()} />
                       ))}
                       {item.bullets.filter(Boolean).length > 0 && <ul>{item.bullets.filter(Boolean).map((bullet, index) => <li key={`${item.id}-${index}`}><span className="bullet-prefix" aria-hidden="true">- </span>{bullet}</li>)}</ul>}
                     </div>

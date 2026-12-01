@@ -407,6 +407,8 @@ button:disabled { cursor: default; opacity: .35; }
 .resume-detail { margin: 2px 0 0; }
 .resume-entry ul, .resume-subsection ul { margin: 0; padding-left: 0; list-style: none; }
 .resume-entry li, .resume-subsection li { position: relative; padding-left: 1em; text-indent: -1em; margin-bottom: var(--bullet-spacing); }
+.resume-entry ul.resume-detail-list { margin: 2px 0 0; padding-left: 1.15em; list-style: disc; }
+.resume-entry ul.resume-detail-list li { position: static; padding-left: 0; text-indent: 0; }
 .resume-list-section .compact-subsection { margin: 0 0 2px; }
 .resume-list-section .compact-subsection h3 { display: inline; margin: 0; }
 .resume-list-section .compact-subsection .inline-list { display: inline; margin: 0; padding: 0; list-style: none; }
