@@ -86,6 +86,7 @@ export const resumeSchema = z.object({
     alignment: z.enum(['left', 'center', 'justify']),
     fontWeight: z.enum(['400', '500', '600', '700']),
     showDivider: z.boolean(),
+    detailTitleBold: z.boolean().default(true),
   }),
 })
 

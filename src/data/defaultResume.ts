@@ -183,5 +183,6 @@ export const defaultResume: Resume = {
     alignment: 'left',
     fontWeight: '400',
     showDivider: true,
+    detailTitleBold: true,
   },
 }

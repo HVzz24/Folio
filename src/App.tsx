@@ -68,7 +68,7 @@ function parseDescriptionBlocks(content: string): DescriptionBlock[] {
   return blocks
 }
 
-function DescriptionContent({ value, label = '' }: { value: string; label?: string }) {
+function DescriptionContent({ value, label = '', boldLabel = true }: { value: string; label?: string; boldLabel?: boolean }) {
   const blocks = parseDescriptionBlocks(value)
   const labelBlocks = label ? parseDescriptionBlocks(label) : []
   const labelHasList = labelBlocks.some((block) => block.type === 'list')
@@ -78,18 +78,18 @@ function DescriptionContent({ value, label = '' }: { value: string; label?: stri
     {labelHasList
       ? labelBlocks.map((block, index) => block.type === 'list'
         ? <ul className="resume-detail-list" key={`label-list-${index}`}>
-          {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
+          {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{boldLabel ? <strong>{item}</strong> : item}</li>)}
         </ul>
         : <p className="resume-detail" key={`label-paragraph-${index}`}>
-          {index === 0 ? <strong>{block.text}</strong> : block.text}
+          {index === 0 && boldLabel ? <strong>{block.text}</strong> : block.text}
         </p>)
-      : labelBeforeList && <p className="resume-detail"><strong>{label}:</strong></p>}
+      : labelBeforeList && <p className="resume-detail">{boldLabel ? <strong>{label}:</strong> : `${label}:`}</p>}
     {blocks.map((block, index) => block.type === 'list'
       ? <ul className="resume-detail-list" key={`list-${index}`}>
         {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
       </ul>
       : <p className="resume-detail" key={`paragraph-${index}`}>
-        {index === 0 && label && !labelHasList && !labelBeforeList && <><strong>{label}:</strong> </>}{block.text}
+        {index === 0 && label && !labelHasList && !labelBeforeList && <>{boldLabel ? <strong>{label}:</strong> : `${label}:`} </>}{block.text}
       </p>)}
   </>
 }
@@ -708,7 +708,7 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
                       )}
                       {item.fields.description && <DescriptionContent value={item.fields.description} />}
                       {item.details.filter((detail) => detail.content).map((detail) => (
-                        <DescriptionContent key={detail.id} value={detail.content} label={detail.label.trim()} />
+                        <DescriptionContent key={detail.id} value={detail.content} label={detail.label.trim()} boldLabel={settings.detailTitleBold} />
                       ))}
                       {item.bullets.filter(Boolean).length > 0 && <ul>{item.bullets.filter(Boolean).map((bullet, index) => <li key={`${item.id}-${index}`}><span className="bullet-prefix" aria-hidden="true">- </span>{bullet}</li>)}</ul>}
                     </div>
@@ -836,6 +836,7 @@ function DesignSidebar({ zoom, setZoom }: { zoom: number; setZoom: (zoom: number
           <NumberSetting label="Paragraph spacing" value={settings.paragraphSpacing} min={0} max={16} onChange={(value) => update('paragraphSpacing', value)} unit="px" />
           <NumberSetting label="Divider thickness" value={settings.dividerThickness} min={0.2} max={2} step={0.1} onChange={(value) => update('dividerThickness', value)} unit="px" />
           <label className="toggle-setting"><span>Section dividers</span><Checkbox checked={settings.showDivider} onCheckedChange={(checked) => update('showDivider', checked)} /></label>
+          <label className="toggle-setting"><span>Bold detail titles</span><Checkbox checked={settings.detailTitleBold} onCheckedChange={(checked) => update('detailTitleBold', checked)} /></label>
         </div>
         <div className="setting-group">
           <div className="setting-group-heading"><Eye size={15} /><strong>Preview zoom</strong></div>
