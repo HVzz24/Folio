@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlignCenter, AlignJustify, AlignLeft, ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, BriefcaseBusiness, Check, ClipboardPaste,
   ChevronDown, ChevronRight, Eye, EyeOff, FileJson2, FileText, FolderKanban, GraduationCap, GripVertical,
@@ -30,6 +30,11 @@ const FIELD_LABELS: Record<string, string> = {
 type DescriptionBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: string[] }
+
+function formatGrade(value: string): string {
+  const grade = value.replace(/^\s*GPA\b/i, '').replace(/^[\s:]+/, '').trim()
+  return grade ? `GPA: ${grade}` : ''
+}
 
 function parseDescriptionBlocks(content: string): DescriptionBlock[] {
   const blocks: DescriptionBlock[] = []
@@ -78,10 +83,11 @@ function DescriptionContent({ value, label = '', boldLabel = true }: { value: st
   if (labelHasList && labelText) {
     return <ul className="resume-detail-list">
       <li>
+        <span className="resume-detail-marker">- </span>
         {boldLabel ? <strong>{labelText}:</strong> : `${labelText}:`}
         {blocks.map((block, index) => block.type === 'list'
           ? <ul className="resume-detail-list" key={`nested-list-${index}`}>
-            {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
+            {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}><span className="resume-detail-marker">- </span>{item}</li>)}
           </ul>
           : index === 0
             ? block.text
@@ -94,7 +100,7 @@ function DescriptionContent({ value, label = '', boldLabel = true }: { value: st
     {labelHasList
       ? labelBlocks.map((block, index) => block.type === 'list'
         ? <ul className="resume-detail-list" key={`label-list-${index}`}>
-          {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{boldLabel ? <strong>{item}</strong> : item}</li>)}
+          {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}><span className="resume-detail-marker">- </span>{boldLabel ? <strong>{item}</strong> : item}</li>)}
         </ul>
         : <p className="resume-detail" key={`label-paragraph-${index}`}>
           {index === 0 && boldLabel ? <strong>{block.text}</strong> : block.text}
@@ -102,7 +108,7 @@ function DescriptionContent({ value, label = '', boldLabel = true }: { value: st
       : labelBeforeList && <p className="resume-detail">{boldLabel ? <strong>{label}:</strong> : `${label}:`}</p>}
     {blocks.map((block, index) => block.type === 'list'
       ? <ul className="resume-detail-list" key={`list-${index}`}>
-        {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}>{item}</li>)}
+        {block.items.map((item, itemIndex) => <li key={`${index}-${itemIndex}`}><span className="resume-detail-marker">- </span>{item}</li>)}
       </ul>
       : <p className="resume-detail" key={`paragraph-${index}`}>
         {index === 0 && label && !labelHasList && !labelBeforeList && <>{boldLabel ? <strong>{label}:</strong> : `${label}:`} </>}{block.text}
@@ -647,12 +653,12 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
               {profile.title && <p className="resume-title">{profile.title}</p>}
               {contacts.length > 0 && <div className="resume-contact">{contacts.map(({ kind, value }, index) => {
                 const href = profile.hyperlinksEnabled ? getContactHref(kind, value) : undefined
-                return <Fragment key={kind}>
+                return <span className="resume-contact-item" key={kind}>
                   {index > 0 && <span className="contact-separator"> | </span>}
-                  <span>{href
+                  {href
                     ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{value}</a>
-                    : value}</span>
-                </Fragment>
+                    : value}
+                </span>
               })}</div>}
             </div>
           </header>
@@ -685,7 +691,7 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
                     {subsection.heading && <h3>{subsection.heading}</h3>}
                     {subsection.items.length > 0 && <ul>{subsection.items.filter(Boolean).map((item, index) => (
                       <li key={`${subsection.id}-${index}`}>
-                        <span className="bullet-prefix" aria-hidden="true">- </span>
+                        <span className="bullet-prefix">- </span>
                         {item}
                       </li>
                     ))}</ul>}
@@ -698,10 +704,12 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
                       ? item.fields.company
                       : item.fields.name || item.fields.position || item.fields.degree || item.fields.company
                   const subheading = section.type === 'education'
-                    ? [item.fields.degree, item.fields.grade ? `GPA: ${item.fields.grade.replace(/^GPA\s*/i, '')}` : ''].filter(Boolean).join(' | ')
+                    ? [item.fields.degree, formatGrade(item.fields.grade ?? '')].filter(Boolean).map((value) => value.trim()).join(' | ')
                     : section.type === 'experience'
                       ? item.fields.position
                       : item.fields.category
+                  const normalizedSubheading = subheading?.trim() ?? ''
+                  const location = (item.fields.location ?? '').trim()
                   const date = [item.fields.start, item.fields.end].filter(Boolean).map(formatResumeDate).join(' – ')
                   const details = Object.entries(item.fields).filter(([key, value]) =>
                     value && !['position', 'degree', 'name', 'company', 'institution', 'category', 'start', 'end', 'location', 'grade', 'technologies', 'technologiesLabel'].includes(key),
@@ -710,13 +718,12 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
                     <div className={`resume-entry ${section.type === 'education' ? 'education-entry' : ''} ${section.type === 'experience' ? 'experience-entry' : ''}`} key={item.id}>
                       <div className="resume-entry-head">
                         <div className="resume-entry-title"><strong>{title}</strong></div>
-                        {date && <span className="resume-date"><span className="resume-print-separator"> | </span>{date}</span>}
+                        {date && <span className="resume-date-group"><span className="resume-print-separator"> | </span><span className="resume-date">{date}</span></span>}
                       </div>
-                      {(subheading || item.fields.location) && (
+                      {(normalizedSubheading || location) && (
                         <div className="resume-entry-meta">
-                          <span>{subheading}</span>
-                          {subheading && item.fields.location && <span className="resume-print-separator"> | </span>}
-                          {item.fields.location && <span>{item.fields.location}</span>}
+                          {normalizedSubheading && <span>{normalizedSubheading}</span>}
+                          {location && <span className="resume-entry-location">{normalizedSubheading && <span className="resume-print-separator"> | </span>}<span>{location}</span></span>}
                         </div>
                       )}
                       {details.filter(([key]) => key !== 'description').length > 0 && (
@@ -726,7 +733,7 @@ function ResumePreview({ zoom, containerRef, resume: previewResume, activeSectio
                       {item.details.filter((detail) => detail.content).map((detail) => (
                         <DescriptionContent key={detail.id} value={detail.content} label={detail.label.trim()} boldLabel={settings.detailTitleBold} />
                       ))}
-                      {item.bullets.filter(Boolean).length > 0 && <ul>{item.bullets.filter(Boolean).map((bullet, index) => <li key={`${item.id}-${index}`}><span className="bullet-prefix" aria-hidden="true">- </span>{bullet}</li>)}</ul>}
+                      {item.bullets.filter(Boolean).length > 0 && <ul>{item.bullets.filter(Boolean).map((bullet, index) => <li key={`${item.id}-${index}`}><span className="bullet-prefix">- </span>{bullet}</li>)}</ul>}
                     </div>
                   )
                 })}

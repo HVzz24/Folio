@@ -360,7 +360,7 @@ button:disabled { cursor: default; opacity: .35; }
 .resume-header h1 { margin: 0; font-size: var(--name-size); line-height: 1.12; letter-spacing: 0; font-weight: 700; font-variant: normal; font-variant-caps: normal; text-transform: none; }
 .resume-title { margin: 2px 0 0; font-size: var(--title-size); color: var(--resume-foreground); font-weight: 400; }
 .resume-contact { display: block; margin-top: 2px; color: var(--resume-foreground); font-size: var(--contact-size); }
-.contact-separator { color: var(--resume-foreground); }
+.contact-separator { color: var(--resume-foreground); white-space: pre; }
 .resume-contact a { color: inherit; text-decoration: underline; text-decoration-color: var(--resume-foreground); text-underline-offset: 1.5px; }
 .resume-contact a:hover { color: var(--resume-foreground); text-decoration-color: currentColor; }
 .resume-photo { flex: 0 0 auto; width: 60px; height: 60px; object-fit: cover; border-radius: 50%; }
@@ -399,17 +399,21 @@ button:disabled { cursor: default; opacity: .35; }
 .resume-entry-head strong { min-width: 0; font-size: var(--subheading-size); font-weight: 700; }
 .project-separator { white-space: pre; }
 .project-entry .resume-entry-title em { font-size: var(--subheading-size); }
+.resume-date-group { display: inline-flex; flex: 0 0 auto; align-items: baseline; white-space: nowrap; }
 .resume-date { flex: 0 0 auto; white-space: nowrap; font-size: .95em; font-style: normal; font-weight: 700; color: var(--resume-foreground); }
-.resume-print-separator { display: none; }
+.resume-print-separator { display: none; white-space: pre; }
 .resume-entry-meta { display: flex; justify-content: space-between; gap: 10px; font-size: .98em; font-style: italic; }
+.resume-entry-location { display: inline-flex; align-items: baseline; white-space: nowrap; }
 .education-entry .resume-entry-meta { font-style: italic; }
 .experience-entry .resume-entry-meta { font-style: italic; }
 .resume-detail { margin: 2px 0 0; }
 .resume-entry ul, .resume-subsection ul { margin: 0; padding-left: 0; list-style: none; }
 .resume-entry li, .resume-subsection li { position: relative; padding-left: 1em; text-indent: -1em; margin-bottom: var(--bullet-spacing); }
-.resume-entry ul.resume-detail-list { margin: 2px 0 0; padding-left: 1.15em; list-style: disc; }
+.bullet-prefix { white-space: pre; }
+.resume-entry ul.resume-detail-list { margin: 2px 0 0; padding-left: 0; list-style: none; }
 .resume-entry ul.resume-detail-list li { position: static; padding-left: 0; text-indent: 0; }
-.resume-entry ul.resume-detail-list ul.resume-detail-list { list-style-type: circle; }
+.resume-entry ul.resume-detail-list ul.resume-detail-list { padding-left: 1.15em; }
+.resume-detail-marker { white-space: pre; }
 .resume-list-section .compact-subsection { margin: 0 0 2px; }
 .resume-list-section .compact-subsection h3 { display: inline; margin: 0; }
 .resume-list-section .compact-subsection .inline-list { display: inline; margin: 0; padding: 0; list-style: none; }
@@ -1072,7 +1076,17 @@ body.resizing-editor-panel .editor-panel-resize-handle::before { height: 54px; b
   .print-root .resume-photo { position: static; float: right; }
   .print-root .resume-header.has-photo .resume-header-copy { margin-right: 72px; }
   .print-root .resume-contact { display: block; }
-  .print-root .resume-entry li, .print-root .resume-subsection li { position: static; }
+  .print-root .resume-contact-item { white-space: nowrap; }
+  .print-root .resume-entry { break-inside: avoid; page-break-inside: avoid; }
+  .print-root .resume-entry-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .print-root .resume-entry-title { display: block; }
+  .print-root .resume-date-group { display: inline-flex; }
+  .print-root .resume-date { display: inline; white-space: nowrap; }
+  .print-root .resume-print-separator { display: inline; color: transparent; }
+  .print-root .resume-entry-meta { display: flex; justify-content: space-between; }
+  .print-root .resume-entry-meta > span { display: inline; }
+  .print-root .resume-entry-meta > .resume-entry-location { display: inline-flex; }
+  .print-root .resume-entry li, .print-root .resume-subsection li { display: block; position: static; }
   .resume-header, .resume-entry, .resume-subsection, .resume-section h2 { break-inside: avoid; }
   .resume-section { break-inside: auto; }
   .resume-body.two-column { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
