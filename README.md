@@ -1,71 +1,164 @@
-    # Folio
+<div align="center">
 
-Folio is a simple, private CV editor for creating a clear, professional resume without fighting page layouts. Edit your content, see changes in a live preview, and adjust the design to make a focused one-page CV that is easy to read.
+<img src="docs/images/folio-banner.svg" alt="Folio — a private, thoughtful resume studio" width="100%">
 
-**[Open the live editor](https://hvzz24.github.io/Folio/)**
+<h1>Folio</h1>
 
-## What you can do
+<p><strong>A quieter, clearer way to build a CV that feels like you.</strong></p>
+<p>Write, refine, and preview your resume in real time — right in your browser.</p>
 
-- Edit your profile, summary, experience, education, projects, skills, and custom sections.
-- Hide, show, and reorder the built-in Professional Summary, Education, and Professional Experience sections.
-- Create custom sections, then rename, hide, show, reorder, or delete them.
-- Add multiple custom-labeled details to entries, such as technologies, tools, or responsibilities.
-- Paste a Markdown CV, review detected sections and entries, then confirm before replacing the current content. Parsing runs locally in the browser.
-- See your CV update as you edit.
-- Choose A4 or Letter paper, one or two columns, and adjust typography, margins, and spacing.
-- Print or save a selectable-text PDF from your browser.
-- Export a JSON backup and import it later.
-- Compare your CV with a job description using the optional, in-browser ATS-style analysis. Its score is an estimate, not a prediction of an employer's ATS results.
+<p>
+  <a href="https://hvzz24.github.io/Folio/"><strong>Open Folio ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#screenshots">Explore the studio</a>
+  &nbsp;·&nbsp;
+  <a href="#get-started">Run it locally</a>
+</p>
 
-For a one-page CV, keep the most relevant details and adjust font size, margins, and spacing while checking the preview. Folio gives you control over the layout; it does not automatically guarantee that every CV will fit on one page.
+<p>
+  <img src="https://img.shields.io/github/actions/workflow/status/HVzz24/Folio/deploy-pages.yml?branch=main&label=GitHub%20Pages&logo=github" alt="GitHub Pages deployment">
+  <img src="https://img.shields.io/badge/React-18-149eca?logo=react&logoColor=white" alt="React 18">
+  <img src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white" alt="Vite 6">
+  <img src="https://img.shields.io/badge/data-local%20by%20default-365a42" alt="Data stays in your browser">
+</p>
+
+</div>
+
+---
+
+<div align="center">
+
+**Your story deserves a better editor.**
+
+Folio brings focused writing, a live resume preview, and practical layout controls together — without an account or a backend.
+
+</div>
+
+## Screenshots
+
+Take a look around the studio, then [open the live editor](https://hvzz24.github.io/Folio/) to try it yourself. These static, illustrative interface mockups are stored in the repository and load directly on GitHub; sample names and the example analysis score are fictional.
+
+<p align="center">
+  <img src="docs/images/folio-editor.svg" alt="Illustrative Folio editor view showing editing tools and a live resume preview" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/images/folio-analysis.svg" alt="Illustrative Folio ATS analysis view showing an in-browser job description comparison" width="100%">
+</p>
+
+## Made for the work that matters
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>✍️ Write your way</h3>
+      Edit your profile, experience, education, projects, skills, and custom sections. Reorder, hide, or rename sections, and add tailored details to entries.
+    </td>
+    <td width="50%" valign="top">
+      <h3>👀 See every change</h3>
+      Edit alongside a live preview. Choose A4 or Letter, single- or two-column layouts, and tune typography, spacing, margins, and accent color.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📄 Export a clean PDF</h3>
+      Use your browser’s print dialog to save a selectable-text PDF. Preview the page first and choose the scale and print options that work for you.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔎 Check a role match</h3>
+      Compare your CV with a job description for keyword, skills, experience, and formatting signals — with suggestions to help guide your edits.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📋 Bring your own content</h3>
+      Paste a Markdown CV to review detected sections before importing, or import and export a validated JSON backup.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔒 Keep it yours</h3>
+      Your CV is saved in this browser’s local storage. Editing, Markdown parsing, and job-match analysis run locally — no account or app backend.
+    </td>
+  </tr>
+</table>
+
+> **A note on ATS scores:** Folio’s score is a transparent, rule-based estimate to help you review a CV against a job description. It is not an employer’s ATS result, a hiring prediction, or a guarantee of compatibility.
+
+## Under the hood
+
+Folio is a client-side app. Resume changes flow through a typed store, are persisted in the browser, and feed the live document preview. Import and analysis tools operate on that local data; PDF output is produced by the browser’s print engine.
+
+```mermaid
+flowchart LR
+    Person([You]) --> UI[React editor]
+    UI <--> Store[Zustand resume store]
+    Store --> Local[(Browser localStorage)]
+    Store --> Preview[Live resume preview]
+    UI --> Import[Markdown / JSON import]
+    Import --> Validate[Parse and validate]
+    Validate --> Store
+    Store --> ATS[Rule-based job-match analysis]
+    Preview --> Print[Browser print dialog]
+    Print --> PDF[Save as PDF]
+```
 
 ## Get started
 
-You can use the [live editor](https://hvzz24.github.io/Folio/) or run Folio locally.
+### Try the live app
 
-### Run locally
+Head to **[hvzz24.github.io/Folio](https://hvzz24.github.io/Folio/)** — no sign-up or installation needed.
 
-**Requirements:** Node.js 20 or later and npm.
+### Run Folio locally
+
+**You’ll need:** Node.js 20 or later and npm.
 
 ```bash
-git clone https://github.com/hvzz24/Folio.git
+git clone https://github.com/HVzz24/Folio.git
 cd Folio
 npm install
 npm run dev
 ```
 
-Open the local URL shown in the terminal.
+Open the local address printed by Vite.
 
-To create a production build:
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Type-check and create the production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-```bash
-npm run build
-```
+## Exporting a PDF
 
-The built files are written to `dist`.
+Choose **Export PDF**, then select **Save as PDF** in your browser’s print dialog. For a clean export, use **100% scale**, turn off browser headers and footers, and check the print preview before saving.
 
-## Export a PDF
+The PDF is rendered by the browser. The print layout preserves selectable text and keeps entry details readable.
 
-Select **Export PDF** and choose **Save as PDF** in the browser's print dialog. For a clean page, use 100% scale and turn off browser headers and footers. Check the print preview before saving.
+## Your data, your device
 
-## Your data and privacy
+- Folio saves resume content in the browser’s local storage. There is no account or app backend.
+- Markdown parsing and job-description analysis run in your browser; pasted content is not uploaded.
+- Export a JSON backup before switching browsers or clearing site data. Local storage does not sync between devices.
+- The live demo includes fictional sample content. Avoid entering personal information on a shared device, and do not commit a personal CV or export to a public repository.
+- Imported JSON is validated before it can replace the current resume.
 
-Folio saves your CV in local storage in the browser you are using. The app has no account or backend, and CV content is not sent to a remote service. Your browser's local data is separate from exported files.
+## Deploying to GitHub Pages
 
-Export a JSON backup if you want to move your CV to another browser or device. Clearing the browser's site data will delete the locally saved CV. Imported files are checked before they replace the current document.
+The [Pages workflow](.github/workflows/deploy-pages.yml) builds and deploys the site when code is pushed to `main`, or when manually started from the **Actions** tab.
 
-Pasted CV text is parsed in your browser and is not uploaded. Replacing the document updates its profile and sections while keeping its design settings.
-
-The live demo starts with fictional sample content. Edits you make in the demo are saved only in your own browser. Do not enter private information on a shared device, and do not commit personal CVs or exports to a public repository.
-
-## Deploy to GitHub Pages
-
-This repository includes a GitHub Actions workflow that builds and deploys the site when changes are pushed to `main`.
-
-1. In your repository, open **Settings → Pages** and set the source to **GitHub Actions**.
-2. Push to `main`, or run the **Deploy GitHub Pages** workflow from the **Actions** tab.
-3. After the workflow succeeds, open your repository's Pages URL.
+1. In repository **Settings → Pages**, set the source to **GitHub Actions**.
+2. Push to `main`, or run **Deploy GitHub Pages** from **Actions**.
+3. When the workflow completes, open the Pages URL.
 
 ## Built with
 
-React, TypeScript, Vite, Zustand, Zod, Tailwind CSS, and Lucide.
+React · TypeScript · Vite · Zustand · Zod · Tailwind CSS · Lucide
+
+<div align="center">
+
+<br>
+
+**Make room for the story.**
+
+[Open Folio](https://hvzz24.github.io/Folio/) · [View the source](https://github.com/HVzz24/Folio)
+
+</div>

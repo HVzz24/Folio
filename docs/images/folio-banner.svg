@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="20" x2="1120" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14221B"/>
+      <stop offset=".52" stop-color="#203B2D"/>
+      <stop offset="1" stop-color="#365A42"/>
+      <animate attributeName="x1" values="30;180;30" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1120;940;1120" dur="14s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="820" y1="10" x2="1170" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9E7CF" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#D9E7CF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#FFFFFF" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="340" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="340" rx="28" fill="url(#grid)"/>
+  <circle cx="1030" cy="68" r="205" fill="url(#glow)"/>
+  <circle cx="1100" cy="35" r="3" fill="#E0E9D7" fill-opacity=".72">
+    <animate attributeName="opacity" values=".25;.9;.25" dur="3.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="922" cy="95" r="2" fill="#E0E9D7" fill-opacity=".6">
+    <animate attributeName="opacity" values=".8;.2;.8" dur="4.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1138" cy="180" r="2" fill="#E0E9D7" fill-opacity=".7">
+    <animate attributeName="opacity" values=".2;.9;.2" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(78 67)">
+    <rect width="48" height="48" rx="15" fill="#F4F2EA"/>
+    <path d="M15 34V14h9.5c5.5 0 8.5 2.8 8.5 7.1 0 3-1.6 5.2-4.5 6.2L35 34h-6.2l-5.8-6.1h-2.7V34H15Zm5.3-10.2h4.1c2.2 0 3.3-.9 3.3-2.6s-1.1-2.7-3.3-2.7h-4.1v5.3Z" fill="#203B2D"/>
+  </g>
+  <text x="78" y="169" fill="#F7F7F0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="54" font-weight="650" letter-spacing="-2">Make room for</text>
+  <text x="78" y="229" fill="#E1E9D9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="54" font-weight="650" letter-spacing="-2">the story.</text>
+  <text x="80" y="277" fill="#D1DDCD" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" letter-spacing=".15">A thoughtful, private studio for your next CV.</text>
+  <g transform="translate(785 78) rotate(4 150 100)">
+    <rect x="14" y="10" width="270" height="196" rx="14" fill="#101A14" fill-opacity=".2"/>
+    <rect width="270" height="196" rx="14" fill="#FBFAF7"/>
+    <rect x="22" y="23" width="42" height="42" rx="12" fill="#E8EEE4"/>
+    <path d="M35 53V35h7.8c4.5 0 7 2.4 7 6.3 0 2.7-1.4 4.7-4 5.6l5.4 6.1h-5.4l-5-5.5h-2.3V53H35Zm3.5-9h3.4c1.9 0 2.8-.8 2.8-2.3s-.9-2.4-2.8-2.4h-3.4V44Z" fill="#365A42"/>
+    <rect x="78" y="31" width="112" height="8" rx="4" fill="#24332A"/>
+    <rect x="78" y="47" width="82" height="5" rx="2.5" fill="#B2B9B0"/>
+    <rect x="22" y="82" width="226" height="1" fill="#E7E8E4"/>
+    <rect x="22" y="99" width="80" height="6" rx="3" fill="#365A42"/>
+    <rect x="22" y="114" width="216" height="4" rx="2" fill="#D5D8D2"/>
+    <rect x="22" y="124" width="198" height="4" rx="2" fill="#D5D8D2"/>
+    <rect x="22" y="145" width="83" height="6" rx="3" fill="#365A42"/>
+    <rect x="22" y="160" width="216" height="4" rx="2" fill="#D5D8D2"/>
+    <rect x="22" y="170" width="180" height="4" rx="2" fill="#D5D8D2"/>
+  </g>
+  <g transform="translate(1010 235) rotate(-5)">
+    <rect width="118" height="43" rx="12" fill="#F7F7F0"/>
+    <circle cx="23" cy="21.5" r="6" fill="#66896A"/>
+    <text x="39" y="26" fill="#27382C" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Saved locally</text>
+  </g>
+</svg>

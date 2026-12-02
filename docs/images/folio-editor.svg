@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" fill="none">
+  <rect width="1200" height="620" rx="22" fill="#F2F3F0"/>
+  <rect x="1" y="1" width="1198" height="618" rx="21" stroke="#DADDD7"/>
+  <rect x="0" y="0" width="1200" height="68" rx="22" fill="#FFF"/>
+  <path d="M0 68H1200" stroke="#E4E6E1"/>
+  <rect x="24" y="14" width="40" height="40" rx="12" fill="#365A42"/>
+  <text x="36" y="42" fill="#FFF" font-family="Arial, sans-serif" font-size="21" font-weight="700">f.</text>
+  <text x="78" y="34" fill="#17211A" font-family="Arial, sans-serif" font-size="17" font-weight="700">folio</text>
+  <text x="78" y="50" fill="#818780" font-family="Arial, sans-serif" font-size="8" letter-spacing="2">RESUME STUDIO</text>
+  <rect x="904" y="14" width="128" height="40" rx="10" fill="#F3F4F1"/>
+  <text x="927" y="39" fill="#364138" font-family="Arial, sans-serif" font-size="13" font-weight="600">Layout controls</text>
+  <rect x="1044" y="14" width="132" height="40" rx="10" fill="#1C231E"/>
+  <text x="1067" y="39" fill="#FFF" font-family="Arial, sans-serif" font-size="13" font-weight="600">↓  Export PDF</text>
+  <rect x="0" y="68" width="250" height="552" fill="#FBFCFA"/>
+  <path d="M250 68V620" stroke="#E1E4DE"/>
+  <text x="26" y="105" fill="#303B32" font-family="Arial, sans-serif" font-size="13" font-weight="700">YOUR WORKSPACE</text>
+  <text x="26" y="143" fill="#263128" font-family="Arial, sans-serif" font-size="18" font-weight="700">My Resume</text>
+  <rect x="15" y="167" width="220" height="52" rx="10" fill="#EAF0E8"/>
+  <text x="31" y="199" fill="#365A42" font-family="Arial, sans-serif" font-size="14" font-weight="700">▤  Resume content</text>
+  <text x="31" y="254" fill="#616A62" font-family="Arial, sans-serif" font-size="13">◷  Layout &amp; typography</text>
+  <text x="31" y="293" fill="#616A62" font-family="Arial, sans-serif" font-size="13">✧  Job match analysis</text>
+  <path d="M18 322H232" stroke="#E5E7E2"/>
+  <text x="26" y="353" fill="#737C73" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">RESUME SECTIONS</text>
+  <rect x="17" y="369" width="216" height="42" rx="9" fill="#FFF" stroke="#E5E7E2"/>
+  <text x="31" y="395" fill="#364138" font-family="Arial, sans-serif" font-size="12">☷  Professional Summary</text>
+  <rect x="17" y="419" width="216" height="42" rx="9" fill="#FFF" stroke="#E5E7E2"/>
+  <text x="31" y="445" fill="#364138" font-family="Arial, sans-serif" font-size="12">☷  Education</text>
+  <rect x="17" y="469" width="216" height="42" rx="9" fill="#FFF" stroke="#E5E7E2"/>
+  <text x="31" y="495" fill="#364138" font-family="Arial, sans-serif" font-size="12">☷  Experience</text>
+  <rect x="17" y="519" width="216" height="42" rx="9" fill="#FFF" stroke="#E5E7E2"/>
+  <text x="31" y="545" fill="#364138" font-family="Arial, sans-serif" font-size="12">☷  Projects &amp; skills</text>
+  <rect x="250" y="68" width="950" height="552" fill="#F2F3F0"/>
+  <text x="286" y="105" fill="#667067" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">LIVE PREVIEW</text>
+  <text x="1072" y="105" fill="#667067" font-family="Arial, sans-serif" font-size="11">A4 · Resume</text>
+  <rect x="480" y="126" width="480" height="468" rx="3" fill="#FFF" stroke="#E3E5E0"/>
+  <text x="518" y="169" fill="#253129" font-family="Arial, sans-serif" font-size="25" font-weight="700">Jane Doe</text>
+  <text x="518" y="191" fill="#5E6B60" font-family="Arial, sans-serif" font-size="12">Product Designer</text>
+  <text x="518" y="212" fill="#707A70" font-family="Arial, sans-serif" font-size="9">jane@example.com   ·   LinkedIn   ·   Portfolio</text>
+  <path d="M518 228H922" stroke="#E3E7E1"/>
+  <text x="518" y="253" fill="#365A42" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing=".8">PROFILE</text>
+  <rect x="518" y="264" width="395" height="4" rx="2" fill="#D8DDD7"/>
+  <rect x="518" y="274" width="372" height="4" rx="2" fill="#D8DDD7"/>
+  <rect x="518" y="284" width="290" height="4" rx="2" fill="#D8DDD7"/>
+  <text x="518" y="315" fill="#365A42" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing=".8">EXPERIENCE</text>
+  <text x="518" y="337" fill="#303B32" font-family="Arial, sans-serif" font-size="11" font-weight="700">Senior Product Designer</text>
+  <text x="862" y="337" fill="#737B73" font-family="Arial, sans-serif" font-size="9">2022 — Present</text>
+  <text x="518" y="354" fill="#657067" font-family="Arial, sans-serif" font-size="9">Studio North · Remote</text>
+  <rect x="518" y="366" width="385" height="4" rx="2" fill="#D8DDD7"/>
+  <rect x="518" y="376" width="355" height="4" rx="2" fill="#D8DDD7"/>
+  <rect x="518" y="386" width="378" height="4" rx="2" fill="#D8DDD7"/>
+  <text x="518" y="421" fill="#303B32" font-family="Arial, sans-serif" font-size="11" font-weight="700">Product Designer</text>
+  <text x="867" y="421" fill="#737B73" font-family="Arial, sans-serif" font-size="9">2020 — 2022</text>
+  <text x="518" y="438" fill="#657067" font-family="Arial, sans-serif" font-size="9">Common Ground · New York</text>
+  <rect x="518" y="450" width="381" height="4" rx="2" fill="#D8DDD7"/>
+  <rect x="518" y="460" width="354" height="4" rx="2" fill="#D8DDD7"/>
+  <text x="518" y="495" fill="#365A42" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing=".8">EDUCATION</text>
+  <text x="518" y="517" fill="#303B32" font-family="Arial, sans-serif" font-size="10" font-weight="700">BFA, Communication Design</text>
+  <text x="518" y="534" fill="#657067" font-family="Arial, sans-serif" font-size="9">School of Design · 2016 — 2020</text>
+  <rect x="286" y="566" width="181" height="28" rx="14" fill="#E8EEE6"/>
+  <circle cx="303" cy="580" r="4" fill="#6F966F"/>
+  <text x="315" y="584" fill="#425E46" font-family="Arial, sans-serif" font-size="10" font-weight="600">Changes save automatically</text>
+</svg>

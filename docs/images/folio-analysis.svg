@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" fill="none">
+  <rect width="1200" height="500" rx="22" fill="#17251C"/>
+  <circle cx="1087" cy="78" r="190" fill="#365A42" fill-opacity=".25"/>
+  <circle cx="1087" cy="78" r="130" stroke="#B7CBB5" stroke-opacity=".1"/>
+  <text x="56" y="69" fill="#B8CCB4" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2">FOLIO  /  JOB MATCH</text>
+  <text x="56" y="119" fill="#F4F5EF" font-family="Arial, sans-serif" font-size="32" font-weight="700">A clearer next step.</text>
+  <text x="56" y="151" fill="#B5C0B5" font-family="Arial, sans-serif" font-size="14">Compare a CV with a role. Keep the analysis on your device.</text>
+  <rect x="56" y="188" width="580" height="245" rx="16" fill="#F9FAF7"/>
+  <text x="82" y="226" fill="#253229" font-family="Arial, sans-serif" font-size="16" font-weight="700">Job description</text>
+  <text x="82" y="249" fill="#7B837B" font-family="Arial, sans-serif" font-size="11">Product Designer · Paste the role you’re interested in</text>
+  <rect x="82" y="267" width="528" height="133" rx="9" fill="#FFF" stroke="#E1E5DE"/>
+  <text x="100" y="293" fill="#48564A" font-family="Arial, sans-serif" font-size="11">We’re looking for a thoughtful product designer to</text>
+  <text x="100" y="313" fill="#48564A" font-family="Arial, sans-serif" font-size="11">shape accessible digital experiences. You’ll partner</text>
+  <text x="100" y="333" fill="#48564A" font-family="Arial, sans-serif" font-size="11">with engineering and research, use Figma, and turn</text>
+  <text x="100" y="353" fill="#48564A" font-family="Arial, sans-serif" font-size="11">customer insights into clear, useful product flows.</text>
+  <text x="100" y="383" fill="#9AA29A" font-family="Arial, sans-serif" font-size="10">Your text is analyzed in this browser and isn’t uploaded.</text>
+  <rect x="82" y="411" width="132" height="12" rx="6" fill="#365A42"/>
+  <text x="102" y="420" fill="#FFF" font-family="Arial, sans-serif" font-size="9" font-weight="600">Analyze match  →</text>
+  <rect x="668" y="188" width="476" height="245" rx="16" fill="#F9FAF7"/>
+  <text x="697" y="225" fill="#27342A" font-family="Arial, sans-serif" font-size="16" font-weight="700">Your match overview</text>
+  <text x="697" y="246" fill="#818981" font-family="Arial, sans-serif" font-size="10">A rule-based estimate to guide your edits</text>
+  <circle cx="758" cy="333" r="49" stroke="#E4E8E1" stroke-width="9"/>
+  <circle cx="758" cy="333" r="49" stroke="#66896A" stroke-width="9" stroke-dasharray="211 308" stroke-linecap="round" transform="rotate(-90 758 333)"/>
+  <text x="734" y="339" fill="#293A2D" font-family="Arial, sans-serif" font-size="20" font-weight="700">68</text>
+  <text x="823" y="291" fill="#364138" font-family="Arial, sans-serif" font-size="11" font-weight="600">Signals to review</text>
+  <rect x="823" y="306" width="284" height="5" rx="2.5" fill="#E5E8E2"/>
+  <rect x="823" y="306" width="185" height="5" rx="2.5" fill="#789579"/>
+  <text x="823" y="332" fill="#69736A" font-family="Arial, sans-serif" font-size="10">Keywords &amp; role language</text>
+  <rect x="823" y="344" width="284" height="5" rx="2.5" fill="#E5E8E2"/>
+  <rect x="823" y="344" width="224" height="5" rx="2.5" fill="#A4B695"/>
+  <text x="823" y="370" fill="#69736A" font-family="Arial, sans-serif" font-size="10">Skills &amp; experience</text>
+  <rect x="823" y="384" width="284" height="5" rx="2.5" fill="#E5E8E2"/>
+  <rect x="823" y="384" width="158" height="5" rx="2.5" fill="#C5CBBE"/>
+  <text x="823" y="410" fill="#69736A" font-family="Arial, sans-serif" font-size="10">Structure &amp; formatting</text>
+  <text x="56" y="466" fill="#B5C0B5" font-family="Arial, sans-serif" font-size="11">Not an employer ATS score or hiring prediction — use it as a writing aid.</text>
+</svg>
