@@ -411,9 +411,9 @@ button:disabled { cursor: default; opacity: .35; }
 .resume-entry li, .resume-subsection li { position: relative; padding-left: 1em; text-indent: -1em; margin-bottom: var(--bullet-spacing); }
 .bullet-prefix { white-space: pre; }
 .resume-entry ul.resume-detail-list { margin: 2px 0 0; padding-left: 0; list-style: none; }
-.resume-entry ul.resume-detail-list li { position: static; padding-left: 0; text-indent: 0; }
+.resume-entry ul.resume-detail-list li { position: relative; padding-left: 1em; text-indent: 0; }
 .resume-entry ul.resume-detail-list ul.resume-detail-list { padding-left: 1.15em; }
-.resume-detail-marker { white-space: pre; }
+.resume-detail-marker { position: absolute; top: 0; left: 0; white-space: pre; }
 .resume-list-section .compact-subsection { margin: 0 0 2px; }
 .resume-list-section .compact-subsection h3 { display: inline; margin: 0; }
 .resume-list-section .compact-subsection .inline-list { display: inline; margin: 0; padding: 0; list-style: none; }
@@ -1087,6 +1087,7 @@ body.resizing-editor-panel .editor-panel-resize-handle::before { height: 54px; b
   .print-root .resume-entry-meta > span { display: inline; }
   .print-root .resume-entry-meta > .resume-entry-location { display: inline-flex; }
   .print-root .resume-entry li, .print-root .resume-subsection li { display: block; position: static; }
+  .print-root .resume-entry ul.resume-detail-list li { position: relative; padding-left: 1em; text-indent: 0; }
   .resume-header, .resume-entry, .resume-subsection, .resume-section h2 { break-inside: avoid; }
   .resume-section { break-inside: auto; }
   .resume-body.two-column { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
